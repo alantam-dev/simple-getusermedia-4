@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <video autoplay></video>
+    <script>
+      // Check if navigator.mediaDevices is available
+      if (!navigator.mediaDevices) {
+        console.log("MediaDevices API is not available in this browser.");
+      }
+      // Check if getUserMedia is available
+      else if (!navigator.mediaDevices.getUserMedia) {
+        console.log("getUserMedia is not supported by this browser.");
+      }
+      else {
+        // Attempt to get the user's video stream
+        navigator.mediaDevices.getUserMedia({ video: true })
+          .then(s => document.querySelector('video').srcObject = s)
+          .catch(e => {
+            // If there was an error, log the error
+            console.log("Error accessing the camera:", e);
+          });
+      }
+    </script>
+  </body>
+</html>
